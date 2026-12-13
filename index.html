@@ -87,6 +87,10 @@
   <section class="hero">
     <div class="wrap hero__inner">
       <div>
+        <p class="apner-snart">
+          <span class="apner-snart__prikk" aria-hidden="true"></span>
+          Åpner snart. Sett sammen esken nå, så sier vi fra når dere kan bestille.
+        </p>
         <p class="eyebrow">Beredskap for hele familien</p>
         <h1>Samme utstyr, bare nok av det.</h1>
         <p class="hero__lead">
@@ -113,13 +117,13 @@
           <div class="steppere" data-steppere="hero"></div>
 
           <p class="husstandskort__merknad" data-tak hidden>
-            Åtte er det mest vi pakker i én eske. Er dere flere, <a href="#faq">si fra</a>.
+            Åtte er det mest vi pakker i én eske. Er dere flere, <a href="mailto:post@nodboks.no">si fra</a>.
           </p>
 
           <p class="hero__pris">
             <span data-hero-svar>–</span>
             <b data-sum>–</b>
-            <span>inkl. mva. Frakt kommer i tillegg.</span>
+            <span>inkl. mva. Foreløpig pris, frakt kommer i tillegg.</span>
           </p>
 
           <p class="cluster">
@@ -269,7 +273,7 @@
 
             <p class="steg__merknad" data-tak hidden>
               Åtte personer er det mest vi pakker i én eske. Er dere flere,
-              <a href="#faq">si fra</a> – da deler vi det på to.
+              <a href="mailto:post@nodboks.no">si fra</a> – da deler vi det på to.
             </p>
 
             <p class="steg__merknad" data-gjenopprettet hidden>
@@ -588,6 +592,19 @@
       <h2>Spørsmål</h2>
 
       <details class="accordion">
+        <summary>Når kan jeg bestille?</summary>
+        <p>
+          Ikke helt ennå. Vi er i gang med leverandøravtalene, og vi vil heller
+          åpne litt senere enn å selge en eske vi ikke kan levere. Prisene i
+          byggeren er våre foreløpige priser og kan bli justert før vi åpner.
+        </p>
+        <p>
+          Vil du vite når det skjer, <a href="#meld-interesse" data-apne-interesse>legg igjen
+          e-postadressen din</a>. Du får én e-post når vi åpner, og ingenting annet.
+        </p>
+      </details>
+
+      <details class="accordion">
         <summary>Er dette godkjent av DSB eller myndighetene?</summary>
         <p>
           Nei. Ingen myndighet godkjenner beredskapspakker, og de som antyder noe annet
@@ -695,6 +712,25 @@
     </div>
   </section>
 
+  <!-- 9. Interesse --------------------------------------------------------- -->
+  <section class="section section--sunken" id="meld-interesse">
+    <div class="wrap interesse">
+      <div>
+        <p class="eyebrow">Åpner snart</p>
+        <h2>Vi sier fra når dere kan bestille.</h2>
+        <p class="lead">
+          Vi tar ikke imot bestillinger ennå. Legg igjen e-postadressen din, så
+          får du én e-post når vi åpner. Esken du har satt sammen, følger med,
+          så vi vet hva folk faktisk trenger.
+        </p>
+      </div>
+      <p class="cluster">
+        <a class="btn btn--primary btn--lg" href="#meld-interesse" data-apne-interesse>Gi meg beskjed</a>
+        <a class="btn btn--lg" href="#bygg">Sett sammen esken først</a>
+      </p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -713,16 +749,18 @@
         </p>
       </div>
       <div>
-        <p><strong>Kilder</strong></p>
+        <p><strong>Kilder og kontakt</strong></p>
         <p>
           <a href="https://www.dsb.no/sikkerhverdag/egenberedskap/" rel="noopener">DSB om egenberedskap</a><br>
-          <a href="https://www.dsb.no/sikkerhverdag/egenberedskap/vann-i-beredskap/" rel="noopener">DSB om beredskapsvann</a>
+          <a href="https://www.dsb.no/sikkerhverdag/egenberedskap/vann-i-beredskap/" rel="noopener">DSB om beredskapsvann</a><br>
+          <a href="mailto:post@nodboks.no">post@nodboks.no</a><br>
+          <a href="personvern.html">Personvern</a>
         </p>
       </div>
     </div>
     <p style="margin-top:var(--sp-6)">
       Nødboks er et privat firma og er ikke tilknyttet eller godkjent av DSB.
-      Rådene er gjengitt med kildehenvisning.
+      Rådene er gjengitt med kildehenvisning. Vi tar ikke imot bestillinger ennå.
     </p>
   </div>
 </footer>
@@ -749,7 +787,7 @@
         <span class="prisbar__enhet" data-pris-enhet></span>
         <span class="prisbar__hint">Se regnestykket</span>
       </button>
-      <button type="button" class="btn btn--primary" id="legg-i-kurv">Legg i kurven</button>
+      <button type="button" class="btn btn--primary" id="legg-i-kurv" aria-haspopup="dialog">Gi meg beskjed</button>
     </div>
     <p class="visually-hidden" role="status" aria-live="polite" id="pris-status"></p>
   </div>
@@ -764,11 +802,79 @@
     <p class="prispanel__mva" id="pris-mva"></p>
 
     <p class="prispanel__fot">Frakt kommer i tillegg og beregnes i kassen.</p>
+    <p class="prispanel__fot">
+      Prisene er foreløpige. Vi tar ikke imot bestillinger ennå, men
+      <a href="#meld-interesse" data-apne-interesse>sier fra når vi åpner</a>.
+    </p>
     <p class="prispanel__fot" id="pris-neste"></p>
     <p class="prispanel__fot" id="kasse-notis" hidden>
       Vi tar imot bestillingen på e-post og svarer med betalingsinformasjon
       samme dag. Betalingsløsning kommer.
     </p>
+  </dialog>
+
+  <dialog class="prisdialog" id="interessedialog" aria-labelledby="interesse-tittel">
+    <div class="prisdialog__hode">
+      <h2 id="interesse-tittel">Gi meg beskjed når dere åpner</h2>
+      <button type="button" class="prisdialog__lukk" data-lukk-interesse aria-label="Lukk">×</button>
+    </div>
+
+    <form class="interesseskjema" id="interesseskjema" novalidate>
+      <p class="muted" style="margin-top:0">
+        Vi tar ikke imot bestillinger ennå. Du får én e-post når vi åpner, og
+        ingenting annet.
+      </p>
+
+      <div class="interesseskjema__esken">
+        <span class="interesseskjema__etikett">Esken du har satt sammen</span>
+        <span data-interesse-esken>–</span>
+      </div>
+
+      <div class="felt">
+        <label for="interesse-epost">E-post</label>
+        <input id="interesse-epost" name="epost" type="email" autocomplete="email" required
+               inputmode="email" spellcheck="false">
+      </div>
+
+      <div class="felt">
+        <label for="interesse-postnummer">Postnummer <span class="felt__valgfri">valgfritt</span></label>
+        <input id="interesse-postnummer" name="postnummer" type="text" autocomplete="postal-code"
+               inputmode="numeric" pattern="[0-9]{4}" maxlength="4" style="max-width:8rem"
+               aria-describedby="interesse-postnummer-hjelp">
+        <p class="felt__hjelp" id="interesse-postnummer-hjelp">Hjelper oss å planlegge frakten.</p>
+      </div>
+
+      <div class="felt">
+        <label for="interesse-kommentar">Noe vi bør vite? <span class="felt__valgfri">valgfritt</span></label>
+        <textarea id="interesse-kommentar" name="kommentar" rows="2" maxlength="1000"></textarea>
+      </div>
+
+      <!-- Honningkrukke mot roboter. Skjult for mennesker og skjermlesere. -->
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="interesse-gotcha">La stå tom</label>
+        <input id="interesse-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="varsel varsel--warn" data-interesse-feil hidden role="alert">
+        <p>Vi fikk ikke sendt skjemaet. Prøv igjen, eller <a href="mailto:post@nodboks.no">send det på e-post</a>.</p>
+      </div>
+
+      <p class="interesseskjema__fot">
+        <button type="submit" class="btn btn--primary">Gi meg beskjed</button>
+        <span class="muted">Vi bruker adressen bare til dette. <a href="personvern.html">Personvern</a></span>
+      </p>
+    </form>
+
+    <div data-interesse-takk hidden>
+      <p class="lead" style="margin-top:0" data-takk-sendt>
+        Takk! Vi sier fra når dere kan bestille.
+      </p>
+      <p class="lead" style="margin-top:0" data-takk-epost>
+        Vi har åpnet e-postprogrammet ditt med alt ferdig utfylt. Trykk send, så
+        sier vi fra når dere kan bestille.
+      </p>
+      <p><button type="button" class="btn" data-lukk-takk>Lukk</button></p>
+    </div>
   </dialog>
 
 </body>

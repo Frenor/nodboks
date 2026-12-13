@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personvern – Nødboks</title>
+<meta name="description" content="Hva Nødboks samler inn når du melder interesse, hvorfor, hvor lenge vi tar vare på det, og hvordan du får det slettet.">
+<link rel="canonical" href="https://nodboks.no/personvern.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B1513">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<script>
+  try { var t = localStorage.getItem('nodboks:tema'); if (t) document.documentElement.setAttribute('data-theme', t) } catch (e) {}
+</script>
+<style>
+  .ark { max-width: var(--width-text); margin-inline: auto; }
+  .ark h2 { font-size: var(--step-2); margin-top: var(--sp-7); }
+  .ark dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-2) var(--sp-5); }
+  .ark dt { font-weight: 600; }
+  .ark dd { margin: 0; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#hoved">Hopp til innhold</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brandmark" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="16" cy="16" r="5" fill="var(--accent)"/>
+      </svg>
+      Nødboks
+    </a>
+    <div class="cluster" style="margin-left:auto; gap:var(--sp-2)">
+      <button class="btn btn--sm btn--ghost" data-tema-bryter aria-pressed="false" aria-label="Bytt til mørk modus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-tema-ikon>
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+      <a class="btn btn--sm" href="./#bygg">Pakkebyggeren</a>
+    </div>
+  </div>
+</header>
+
+<main id="hoved" class="section">
+  <div class="wrap ark">
+
+    <p class="eyebrow">Personvern</p>
+    <h1>Hva vi vet om deg</h1>
+    <p class="lead">
+      Svært lite. Nødboks tar ikke imot bestillinger ennå, og det eneste vi
+      samler inn er det du selv skriver i skjemaet «Gi meg beskjed».
+    </p>
+
+    <!--
+      Behandlingsansvarlig: legg inn foretaksnavn, organisasjonsnummer og
+      adresse her når selskapet er registrert. Det samme gjelder footeren
+      på forsiden.
+    -->
+    <h2>Hvem som er ansvarlig</h2>
+    <dl>
+      <dt>Behandlingsansvarlig</dt><dd>Nødboks</dd>
+      <dt>E-post</dt><dd><a href="mailto:post@nodboks.no">post@nodboks.no</a></dd>
+    </dl>
+
+    <h2>Hva vi samler inn, og hvorfor</h2>
+    <p>Når du melder interesse, får vi:</p>
+    <ul>
+      <li><b>E-postadressen din</b>, for å kunne si fra når vi åpner.</li>
+      <li><b>Postnummeret</b>, hvis du oppgir det, for å planlegge frakt.</li>
+      <li><b>Det du skriver i kommentarfeltet</b>, hvis du skriver noe.</li>
+      <li>
+        <b>Esken du satte sammen</b>: hvor mange dere er, hvilket matspor og
+        hvilken kasse du valgte, og prisen byggeren viste. Det forteller oss
+        hva folk faktisk trenger, og hjelper oss å sette riktige priser.
+      </li>
+    </ul>
+    <p>
+      Grunnlaget er samtykket ditt (personvernforordningen artikkel 6 nr. 1
+      bokstav a). Du gir det ved å sende skjemaet, og du kan trekke det tilbake
+      når som helst.
+    </p>
+
+    <h2>Hva vi ikke gjør</h2>
+    <ul>
+      <li>Vi sender ikke nyhetsbrev. Du får én e-post når vi åpner.</li>
+      <li>Vi selger eller deler ikke adressen din med noen.</li>
+      <li>Vi bruker ikke informasjonskapsler (cookies), analyseverktøy eller annonsesporing.</li>
+    </ul>
+
+    <h2>Hva som lagres i nettleseren din</h2>
+    <p>
+      Byggeren husker valgene dine til neste besøk, og siden husker om du
+      foretrekker lys eller mørk modus. Begge deler ligger bare i nettleseren
+      din (localStorage), sendes ikke til oss, og forsvinner når du trykker
+      «Start på nytt» eller tømmer nettleserdataene.
+    </p>
+
+    <h2>Hvor lenge vi tar vare på det</h2>
+    <p>
+      Til vi har sagt fra om at vi har åpnet, og senest tolv måneder etter at
+      du meldte deg. Deretter sletter vi det.
+    </p>
+
+    <h2>Rettighetene dine</h2>
+    <p>
+      Du kan be om å få se hva vi har lagret om deg, få det rettet, eller få
+      det slettet. Send en e-post til
+      <a href="mailto:post@nodboks.no">post@nodboks.no</a>, så ordner vi det.
+      Mener du at vi behandler opplysningene dine i strid med regelverket, kan
+      du klage til <a href="https://www.datatilsynet.no/" rel="noopener">Datatilsynet</a>.
+    </p>
+
+    <p class="muted" style="margin-top:var(--sp-7); font-size:var(--step--1)">Sist oppdatert 13. desember 2026.</p>
+
+    <p style="margin-top:var(--sp-6)">
+      <a class="btn" href="./">← Tilbake til forsiden</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      Nødboks er et privat firma og er ikke tilknyttet eller godkjent av DSB.
+      <a href="mailto:post@nodboks.no">post@nodboks.no</a>
+    </p>
+  </div>
+</footer>
+
+<script type="module">
+  import { koblTemabryter } from './assets/js/ui/tema.js'
+  koblTemabryter()
+</script>
+</body>
+</html>

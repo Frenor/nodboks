@@ -10,7 +10,9 @@
 import { koblTemabryter } from './ui/tema.js'
 import { koblKurvteller } from './kurv.js'
 import { startBygger } from './ui/bygger.js'
+import { startInteresse, erInteressemodus } from './ui/interesse.js'
 
 koblTemabryter()
 koblKurvteller()
-startBygger()
+const hentPakke = startBygger()
+if (hentPakke && erInteressemodus()) startInteresse(hentPakke)

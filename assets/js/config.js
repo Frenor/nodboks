@@ -11,6 +11,28 @@
  */
 
 export const BUTIKK = {
+  /**
+   * 'interesse' | 'salg'
+   *
+   * I interessemodus tar siden ikke imot bestillinger. Byggeren virker som
+   * før, men knappen i prislinjen åpner et skjema der kunden legger igjen
+   * e-postadressen sin sammen med esken de satte sammen. Bytt til 'salg' når
+   * leverandører, priser og salgsbetingelser er på plass.
+   */
+  modus: 'interesse',
+
+  interesse: {
+    /*
+     * Endepunkt som tar imot en JSON-POST, f.eks. et Formspree-skjema
+     * ('https://formspree.io/f/xxxxxxx') eller en egen funksjon. Tomt betyr at
+     * skjemaet faller tilbake til å åpne e-postprogrammet med alt ferdig utfylt.
+     * Bruker du en ekstern tjeneste, skal den nevnes i personvern.html.
+     */
+    endepunkt: '',
+    mottaker: 'post@nodboks.no',
+    emne: 'Interesse fra nodboks.no',
+  },
+
   /** 'ingen' | 'shopify' | 'snipcart' | 'stripe' */
   plattform: 'ingen',
 

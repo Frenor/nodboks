@@ -696,3 +696,70 @@
 
 /* Sporet uten utløpsdato: teksten står alene, uten stolpe over. */
 .holdbarhet__tekst--alene { margin-top: 0; }
+
+/* --- Interessemodus ------------------------------------------------------ */
+
+/*
+ * «Åpner snart» står øverst i heroen, før overskriften. Det er det første en
+ * besøkende bør vite: byggeren virker, men det går ikke an å bestille ennå.
+ */
+.apner-snart {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  max-width: none;
+}
+.apner-snart__prikk {
+  flex: none;
+  width: 0.55rem; height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.interesse {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: end;
+}
+.interesse .lead { margin-bottom: 0; }
+@media (min-width: 60rem) {
+  .interesse { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-8); }
+  .interesse .cluster { margin: 0; }
+}
+
+.interesseskjema { display: grid; gap: var(--sp-4); }
+.interesseskjema__esken {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--step--1);
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+.interesseskjema__etikett { font-weight: 600; color: var(--text-muted); }
+.interesseskjema__fot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.felt { display: grid; gap: var(--sp-1); }
+.felt input, .felt textarea { width: 100%; }
+.felt textarea { resize: vertical; }
+.felt__valgfri { font-weight: 400; color: var(--text-muted); font-size: var(--step--1); }
+.felt__hjelp { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+/* `hidden` skal vinne over display-reglene over, ellers vises skjema,
+   feilmelding og takk samtidig. */
+.interesseskjema[hidden], .varsel[hidden] { display: none; }
