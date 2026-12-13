@@ -42,6 +42,7 @@ alternativet – at de lar være å kjøpe noe – er dyrere for begge.
 ```
 .
 ├── index.html                  Forside med pakkebyggeren
+├── personvern.html             Personvernerklæring for interesseskjemaet
 ├── CNAME                       nodboks.no – GitHub Pages
 ├── .nojekyll                   Skru av Jekyll, slik at assets/ serveres som det er
 ├── assets/
@@ -113,6 +114,24 @@ person, prisen ikke vokser med husstanden, eller dekningsgraden faller under
 mva, og å trekke det ene fra det andre blåser opp marginen med rundt fjorten
 prosentpoeng.
 
+## Interessemodus
+
+Siden går i **interessemodus** (`BUTIKK.modus = 'interesse'` i
+`assets/js/config.js`). Byggeren virker som før, men siden tar ikke imot
+bestillinger: knappen i prislinjen heter «Gi meg beskjed» og åpner et skjema der
+kunden legger igjen e-post, eventuelt postnummer, og esken de satte sammen.
+
+Skjemaet sendes til `BUTIKK.interesse.endepunkt` som JSON. Står det tomt, åpner
+skjemaet e-postprogrammet med alt ferdig utfylt til `post@nodboks.no`. Det
+virker, men et ekte endepunkt gir langt flere påmeldinger – mange har ikke noe
+e-postprogram satt opp i nettleseren. Det enkleste er et gratis
+[Formspree](https://formspree.io)-skjema: lim inn adressen det gir, og nevn
+tjenesten i `personvern.html`.
+
+Når leverandører, priser og salgsbetingelser er på plass, settes `modus` til
+`'salg'`. Da må kurven også få et grensesnitt – i dag legges varer i kurven uten
+at den vises noe sted.
+
 ## Koble på nettbutikkplattform
 
 Plattformen er ikke valgt ennå, så siden går i **e-postmodus**: kunden får en
@@ -146,9 +165,10 @@ pakker. Hemmelige nøkler skal aldri inn i dette repoet.
 
 ## Publisering
 
-`main` er ikke publiseringsbranch ennå. Sett GitHub Pages til å bygge fra rota
-på den branchen du vil publisere, og legg inn `nodboks.no` som Custom domain –
-`CNAME` i rota gjør resten.
+I GitHub: *Settings → Pages → Build and deployment*, velg «Deploy from a
+branch», `main` og `/ (root)`. Legg inn `nodboks.no` som Custom domain og huk av
+«Enforce HTTPS» når sertifikatet er klart. `CNAME` i rota holder domenet på plass
+ved hver publisering.
 
 DNS for de to domenene:
 

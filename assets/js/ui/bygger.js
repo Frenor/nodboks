@@ -37,6 +37,7 @@ const finnVare = (sku) => ALLE_VARER.find((v) => v.sku === sku)
 import { kr, tall } from '../config.js'
 import { kurv } from '../kurv.js'
 import { kasseStatus } from '../checkout/index.js'
+import { erInteressemodus } from './interesse.js'
 import { tilstand } from '../tilstand.js'
 
 const $ = (sel, rot = document) => rot.querySelector(sel)
@@ -305,8 +306,10 @@ export function startBygger(rot = document) {
     })
   }
 
-  const kjop = $('#legg-i-kurv', rot)
+  // I interessemodus eier interesse.js knappen; kurven brukes ikke.
+  const kjop = erInteressemodus() ? null : $('#legg-i-kurv', rot)
   if (kjop) {
+    kjop.textContent = 'Legg i kurven'
     kjop.dataset.tekst = kjop.textContent
     kjop.addEventListener('click', () => {
       kurv.leggTil(tilKurvpost(byggPakke(tilstand.tilValg())))
@@ -315,7 +318,7 @@ export function startBygger(rot = document) {
     })
   }
 
-  if (kasseStatus().erFallback) {
+  if (!erInteressemodus() && kasseStatus().erFallback) {
     const notis = $('#kasse-notis', rot)
     if (notis) notis.hidden = false
   }

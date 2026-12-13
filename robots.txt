@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /verktoy/
+Disallow: /docs/
 
 Sitemap: https://nodboks.no/sitemap.xml
